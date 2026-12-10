@@ -1,0 +1,36 @@
+<%# Services grid. The header comes from the services section (or the default one); the cards come from published services. %>
+<!-- ===== SERVICES ===== -->
+<section id="<%= block.id %>" class="bg-custom-dark py-5">
+    <div class="container">
+        <div class="text-center mb-5 reveal-up">
+            <% if (hasText(block.eyebrow)) { %><span class="section-tag" <%- bi(block.eyebrow) %>><%= block.eyebrow.ar %></span><% } %>
+            <%- include('heading', { title: block.title, className: 'section-title text-white' }) %>
+            <% block.paragraphs.forEach(function (paragraph) { %>
+            <p class="text-white-50 mx-auto" style="max-width:700px" <%- bi(paragraph) %>><%= paragraph.ar %></p>
+            <% }) %>
+        </div>
+
+        <div class="row g-4">
+            <% block.services.forEach(function (service, index) { %>
+            <div class="col-md-6 col-lg-4 reveal-card" data-delay="<%= index * 50 %>">
+                <div class="service-card h-100 d-flex flex-column border-0 shadow-sm bg-white overflow-hidden" style="border-radius: 12px;">
+                    <% if (service.image) { %>
+                    <div class="card-img-wrapper"><img src="<%= service.image %>" class="card-img-top w-100" style="height: 220px; object-fit: cover;" <%- altAttr(service.imageAltBi) %> loading="lazy"></div>
+                    <% } %>
+                    <div class="card-body-padding p-4 d-flex flex-column flex-grow-1">
+                        <div class="card-icon-badge mb-3"><i class="<%= service.icon %> text-secondary fs-4"></i></div>
+                        <h5 class="fw-bold mb-3"><a href="<%= service.url %>" class="text-reset text-decoration-none" <%- bi(service.titleBi) %>><%= service.titleBi.ar %></a></h5>
+                        <% if (hasText(service.descriptionBi)) { %><p class="text-muted small mb-4" <%- bi(service.descriptionBi) %>><%= service.descriptionBi.ar %></p><% } %>
+                        <% if (service.link) { %>
+                        <a href="<%= service.link %>" class="btn btn-dark mt-auto d-flex align-items-center justify-content-between py-2 px-3 border-0" target="_blank" rel="noopener" style="background-color: #1c1c1c;">
+                            <span data-ar="اطلب خدمة" data-en="Order Service">اطلب خدمة</span>
+                            <i class="fas fa-chevron-left small"></i>
+                        </a>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+    </div>
+</section>

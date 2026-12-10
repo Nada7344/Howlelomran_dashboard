@@ -1,0 +1,15 @@
+<%# Image gallery. The first image is the cover; the rest are thumbnails. `gallery` is a list of { url, thumbUrl, altBi }. %>
+<% if (gallery.length) { %>
+<div class="project-cover mb-3">
+    <img src="<%= gallery[0].url %>" <%- altAttr(gallery[0].altBi) %>>
+</div>
+<% } %>
+<% if (gallery.length > 1) { %>
+<div class="row g-3">
+    <% gallery.slice(1).forEach(function (image) { %>
+    <div class="col-6">
+        <div class="project-thumb"><img src="<%= image.thumbUrl %>" <%- altAttr(image.altBi) %> loading="lazy"></div>
+    </div>
+    <% }) %>
+</div>
+<% } %>

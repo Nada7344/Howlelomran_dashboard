@@ -1,0 +1,39 @@
+<%
+    // Each item is one box. The icons are part of the design, so they are listed by position.
+    const boxIcons = ['fas fa-award', 'fas fa-clock', 'fas fa-hard-hat', 'fas fa-hand-holding-usd'];
+%>
+<!-- ===== WHY US ===== -->
+<section id="<%= block.id %>">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0 reveal-left">
+<% if (hasText(block.eyebrow)) { %><span class="section-tag" <%- bi(block.eyebrow) %>><%= block.eyebrow.ar %></span><% } %>
+                <%- include('heading', { title: block.title, className: 'section-title' }) %>
+                <% block.paragraphs.forEach(function (paragraph) { %>
+                <p class="text-muted mb-4" <%- bi(paragraph) %>><%= paragraph.ar %></p>
+                <% }) %>
+                <div class="row g-4">
+                    <% block.items.forEach(function (item, index) { %>
+                    <div class="col-6">
+                        <div class="why-box">
+                            <div class="why-icon"><i class="<%= boxIcons[index] || 'fas fa-check' %>"></i></div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mb-1" <%- bi(item.title) %>><%= item.title.ar %></h6>
+                                <% if (hasText(item.body)) { %><p class="small text-muted mb-0" <%- bi(item.body) %>><%= item.body.ar %></p><% } %>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+                </div>
+            </div>
+            <% if (block.image) { %>
+            <div class="col-lg-6 text-center reveal-right">
+                <div class="why-img-wrapper">
+                    <img src="<%= block.image %>" <%- altAttr(block.imageAltBi) %> class="img-fluid rounded-4 shadow-lg" style="opacity:0.9;">
+                    <div class="why-img-ring"></div>
+                </div>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</section>

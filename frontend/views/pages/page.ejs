@@ -1,0 +1,31 @@
+<%# Custom page from the dashboard: a title header, then its visible sections in order. Built by page.view.js. %>
+<%
+    // Same mapping as home.ejs. Only the section types listed in page.view.js reach this template.
+    const sectionPartials = {
+        about: 'about',
+        article: 'article',
+        why: 'why',
+        contact: 'contact',
+        custom: 'custom',
+    };
+%>
+<section class="page-hero bg-custom-dark">
+    <div class="container">
+        <nav class="page-breadcrumb" aria-label="breadcrumb">
+            <a href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <span>/</span>
+            <span <%- bi(page.titleBi) %>><%= page.titleBi.ar %></span>
+        </nav>
+        <h1 class="page-title" <%- bi(page.titleBi) %>><%= page.titleBi.ar %></h1>
+    </div>
+</section>
+<% if (locals.banners) { %>
+<%- include('../partials/sections/banners', { block: banners }) %>
+<% } %>
+
+
+<% page.blocks.forEach(function (block) { %>
+    <% if (Object.hasOwn(sectionPartials, block.type)) { %>
+        <%- include('../partials/sections/' + sectionPartials[block.type], { block: block, contact: contact }) %>
+    <% } %>
+<% }) %>

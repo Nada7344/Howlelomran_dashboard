@@ -1,0 +1,35 @@
+import { SettingsModel } from "../../DB/index.js";
+import { Components } from "../admin.components.js";
+import { HIDDEN, EN_HINT } from "./helpers.js";
+export const settingsResource = {
+    resource: SettingsModel,
+    options: { navigation: { name: null, icon: "Sliders" }, custom: { label: "إعدادات الموقع" }, navigationOrder: 6,
+        properties: {
+            _id: { isVisible: HIDDEN }, key: { isVisible: HIDDEN }, __v: { isVisible: HIDDEN },
+            companyName: { label: "اسم الشركة", position: 1, description: "بيظهر في أسفل الموقع وفي سطر حقوق النشر" }, phones: { label: "أرقام الهاتف", position: 2 },
+            companyNameEn: { label: "اسم الشركة بالإنجليزي", position: 1.5, description: EN_HINT },
+            email: { label: "البريد الإلكتروني", position: 3 }, address: { label: "العنوان", position: 4 },
+            addressEn: { label: "العنوان بالإنجليزي", position: 4.5, description: EN_HINT },
+            mapUrl: { label: "رابط الخريطة", position: 5 },
+            footerAbout: { label: "نبذة أسفل الموقع", type: "textarea", position: 6, description: "الفقرة اللي تحت اسم الشركة في أسفل الموقع. لو فاضية بيظهر النص الافتراضي" },
+            footerAboutEn: { label: "نبذة أسفل الموقع بالإنجليزي", type: "textarea", position: 6.5, description: EN_HINT },
+            socials: { label: "روابط التواصل الاجتماعي", position: 10, description: "بتظهر كأيقونات في أسفل الموقع، ومعاها بتتبعت لمحركات البحث. لازم الرابط يبدأ بـ https://" },
+            analytics: { label: "التتبع والتحليلات", position: 20 },
+            "socials.facebook": { label: "فيسبوك", position: 10 }, "socials.instagram": { label: "إنستجرام", position: 11 },
+            "socials.whatsapp": { label: "واتساب", position: 12 }, "socials.tiktok": { label: "تيك توك", position: 13 },
+            "socials.youtube": { label: "يوتيوب", position: 14 }, "socials.linkedin": { label: "لينكدإن", position: 15 },
+            "analytics.gtmId": { label: "معرّف Google Tag Manager", position: 20 },
+            "analytics.gaId": { label: "معرّف Google Analytics", position: 21 },
+            "analytics.gscVerification": { label: "رمز Search Console", position: 22 },
+            defaultSeo: { label: "إعدادات SEO الافتراضية", position: 30, isVisible: { list: false, filter: false, show: true, edit: true } },
+            "defaultSeo.titleTemplate": { label: "قالب عنوان SEO", description: "اكتب %s مكان اسم الصفحة، مثال: %s | حول العمران" },
+            "defaultSeo.titleTemplateEn": { label: "قالب عنوان SEO بالإنجليزي", description: `${EN_HINT}. اكتب %s مكان اسم الصفحة، مثال: %s | Hawal Al-Omran` },
+            "defaultSeo.description": { label: "وصف SEO الافتراضي", type: "textarea", components: { edit: Components.SeoTextField }, custom: { kind: "description", multiline: true } },
+            "defaultSeo.descriptionEn": { label: "وصف SEO الافتراضي بالإنجليزي", type: "textarea", description: EN_HINT, components: { edit: Components.SeoTextField }, custom: { kind: "description", multiline: true } },
+            "defaultSeo.keywords": { label: "الكلمات المفتاحية الافتراضية" },
+            "defaultSeo.keywordsEn": { label: "الكلمات المفتاحية الافتراضية بالإنجليزي", description: EN_HINT },
+            "defaultSeo.ogImage": { label: "صورة المشاركة الافتراضية", components: { edit: Components.OgImagePicker } },
+        },
+        actions: { new: { isAccessible: false }, delete: { isAccessible: false }, bulkDelete: { isAccessible: false } },
+    },
+};

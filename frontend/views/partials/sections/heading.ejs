@@ -1,0 +1,8 @@
+<%# Section title. `title` comes from bilingualTitle(): the accent part gets the accent colour. %>
+<% if (hasText(title.before) || hasText(title.accent) || hasText(title.after)) { %>
+<h2 class="<%= className %>">
+    <% if (hasText(title.before)) { %><span <%- bi(title.before) %>><%= title.before.ar %></span> <% } %>
+    <% if (hasText(title.accent)) { %><span class="text-accent" <%- bi(title.accent) %>><%= title.accent.ar %></span> <% } %>
+    <% if (hasText(title.after)) { %><span <%- bi(title.after) %>><%= title.after.ar %></span><% } %>
+</h2>
+<% } %>

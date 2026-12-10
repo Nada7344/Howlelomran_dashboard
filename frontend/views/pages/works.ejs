@@ -1,0 +1,55 @@
+<%# Works page: category filter and the project grid. Built by works.view.js. %>
+<!-- ===== WORKS ===== -->
+<section class="page-hero bg-custom-dark works-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <h4 class="works-hero-kicker" data-ar="معرض الأعمال" data-en="Portfolio">معرض الأعمال</h4>
+                <h1 class="works-hero-title" data-ar="نصنع المستقبل بأيدينا" data-en="We Build the Future with Our Hands">نصنع المستقبل بأيدينا</h1>
+                <p class="works-hero-desc" data-ar="جولة مختارة في أبرز مشاريعنا المنجزة. من الأساسات الخرسانية المتينة إلى التشطيبات المعمارية الدقيقة، كل صورة تحكي قصة جودة والتزام." data-en="A curated tour of our most prominent completed projects. From solid concrete foundations to precise architectural finishes, every image tells a story of quality and commitment.">جولة مختارة في أبرز مشاريعنا المنجزة. من الأساسات الخرسانية المتينة إلى التشطيبات المعمارية الدقيقة، كل صورة تحكي قصة جودة والتزام.</p>
+                <a href="/" class="btn btn-outline-light btn-sm mt-3" data-ar="الذهاب للرئيسية" data-en="Go to Home">الذهاب للرئيسية</a>
+            </div>
+        </div>
+    </div>
+</section>
+<% if (locals.banners) { %>
+<%- include('../partials/sections/banners', { block: banners }) %>
+<% } %>
+
+
+<section class="bg-custom-section py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap gap-2 mb-5">
+            <a href="/works" class="works-filter-btn<%= works.selectedSlug ? '' : ' active' %>" data-ar="الكل" data-en="All">الكل</a>
+            <% works.categories.forEach(function (category) { %>
+            <a href="<%= category.url %>" class="works-filter-btn<%= works.selectedSlug === category.slug ? ' active' : '' %>" <%- bi(category.nameBi) %>><%= category.nameBi.ar %></a>
+            <% }) %>
+        </div>
+
+        <% if (works.isEmpty) { %>
+        <p class="text-center text-muted py-5 mb-0" data-ar="لا توجد مشروعات في هذا التصنيف حالياً." data-en="No projects in this category yet.">لا توجد مشروعات في هذا التصنيف حالياً.</p>
+        <% } else { %>
+        <div class="row g-4">
+            <% works.projects.forEach(function (project, index) { %>
+            <div class="col-sm-6 col-lg-4 reveal-card" data-delay="<%= index * 50 %>">
+                <a href="<%= project.url %>" class="work-card">
+                    <div class="work-card-img">
+                        <% if (project.cover) { %>
+                        <img src="<%= project.cover.cardUrl %>" <%- altAttr(project.cover.altBi) %> loading="lazy">
+                        <% } %>
+                    </div>
+                    <div class="work-card-body">
+                        <% if (hasText(project.categoryBi)) { %><span class="work-card-tag" <%- bi(project.categoryBi) %>><%= project.categoryBi.ar %></span><% } %>
+                        <h2 class="work-card-title" <%- bi(project.titleBi) %>><%= project.titleBi.ar %></h2>
+                        <p class="work-card-meta">
+                            <% if (hasText(project.locationBi)) { %><span><i class="fas fa-map-marker-alt"></i><span <%- bi(project.locationBi) %>><%= project.locationBi.ar %></span></span><% } %>
+                            <% if (project.year) { %><span><i class="far fa-calendar"></i><%= project.year %></span><% } %>
+                        </p>
+                    </div>
+                </a>
+            </div>
+            <% }) %>
+        </div>
+        <% } %>
+    </div>
+</section>

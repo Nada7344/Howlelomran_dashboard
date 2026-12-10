@@ -1,0 +1,44 @@
+<%# Contact section. Phones, WhatsApp and the map come from the site settings. %>
+<!-- ===== CONTACT ===== -->
+<section id="<%= block.id %>" class="bg-custom-dark text-white">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 reveal-left">
+                <% if (hasText(block.eyebrow)) { %><span class="section-tag" <%- bi(block.eyebrow) %>><%= block.eyebrow.ar %></span><% } %>
+                <%- include('heading', { title: block.title, className: 'section-title text-white mb-4' }) %>
+
+                <% contact.phones.forEach(function (phone, index) { %>
+                <div class="contact-phone-card mb-4">
+                    <div class="contact-phone-icon">
+                        <i class="<%= index === 0 ? 'fas fa-phone' : 'fas fa-mobile-alt' %>"></i>
+                    </div>
+                    <div class="contact-phone-info">
+                        <strong class="fs-4 d-block text-white ltr-text"><%= phone.display %></strong>
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mb-4 flex-wrap">
+                    <% if (phone.tel) { %>
+                    <a href="<%= phone.tel %>" class="btn btn-contact-call">
+                        <i class="fas fa-phone-alt ms-2"></i>
+                        <span data-ar="اتصل" data-en="Call">اتصل</span>
+                    </a>
+                    <% } %>
+                    <% if (phone.whatsapp) { %>
+                    <a href="<%= phone.whatsapp %>" target="_blank" rel="noopener" class="btn btn-contact-wa">
+                        <i class="fab fa-whatsapp ms-2"></i>
+                        <span data-ar="واتساب" data-en="WhatsApp">واتساب</span>
+                    </a>
+                    <% } %>
+                </div>
+                <% }) %>
+            </div>
+            <% if (contact.mapUrl) { %>
+            <div class="col-lg-7 reveal-right">
+                <div class="map-container">
+                    <iframe src="<%= contact.mapUrl %>" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</section>

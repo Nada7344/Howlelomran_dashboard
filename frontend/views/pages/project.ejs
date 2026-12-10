@@ -1,0 +1,50 @@
+<%# Project detail page. Built by works.view.js. %>
+<!-- ===== PROJECT ===== -->
+<section class="page-hero bg-custom-dark">
+    <div class="container">
+        <nav class="page-breadcrumb" aria-label="breadcrumb">
+            <a href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <span>/</span>
+            <a href="/works" data-ar="الأعمال" data-en="Projects">الأعمال</a>
+            <span>/</span>
+            <span <%- bi(project.titleBi) %>><%= project.titleBi.ar %></span>
+        </nav>
+        <h1 class="page-title" <%- bi(project.titleBi) %>><%= project.titleBi.ar %></h1>
+    </div>
+</section>
+
+<section class="bg-custom-section py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <%- include('../partials/gallery', { gallery: project.gallery }) %>
+            </div>
+
+            <div class="col-lg-5">
+                <% if (hasText(project.categoryBi)) { %><span class="section-tag" <%- bi(project.categoryBi) %>><%= project.categoryBi.ar %></span><% } %>
+
+                <% if (hasText(project.locationBi) || project.year) { %>
+                <ul class="project-facts list-unstyled">
+                    <% if (hasText(project.locationBi)) { %>
+                    <li><i class="fas fa-map-marker-alt"></i><span data-ar="الموقع" data-en="Location">الموقع</span><strong <%- bi(project.locationBi) %>><%= project.locationBi.ar %></strong></li>
+                    <% } %>
+                    <% if (project.year) { %>
+                    <li><i class="far fa-calendar"></i><span data-ar="السنة" data-en="Year">السنة</span><strong><%= project.year %></strong></li>
+                    <% } %>
+                </ul>
+                <% } %>
+
+                <% project.descriptionBi.forEach(function (paragraph) { %>
+                <p class="text-muted" <%- bi(paragraph) %>><%= paragraph.ar %></p>
+                <% }) %>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <% if (project.quoteLink) { %>
+                    <a href="<%= project.quoteLink %>" class="btn btn-success btn-lg" target="_blank" rel="noopener"><i class="fab fa-whatsapp ms-2"></i><span data-ar="استفسر عن مشروع مشابه" data-en="Ask About a Similar Project">استفسر عن مشروع مشابه</span></a>
+                    <% } %>
+                    <a href="/works" class="btn btn-outline-dark btn-lg" data-ar="كل الأعمال" data-en="All Projects">كل الأعمال</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

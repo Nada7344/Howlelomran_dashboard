@@ -1,0 +1,26 @@
+<!-- ===== Floating Buttons Section ===== -->
+<div class="floating-actions">
+    <!-- 1. Call -->
+    <% if (contact.primaryPhone) { %>
+    <a href="<%= contact.primaryPhone.tel %>" class="fab-btn fab-phone" data-tooltip="اتصل بنا" data-tooltip-ar="اتصل بنا" data-tooltip-en="Call Us">
+        <i class="fas fa-phone-alt"></i>
+    </a>
+    <% } %>
+
+    <!-- 2. WhatsApp -->
+    <% if (contact.whatsapp) { %>
+    <a href="<%= contact.whatsapp %>" target="_blank" rel="noopener" class="fab-btn fab-whatsapp" data-tooltip="واتساب" data-tooltip-ar="واتساب" data-tooltip-en="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- 3. Quote (WhatsApp with a pre-filled message) -->
+    <a href="<%= contact.quoteLink %>" target="_blank" rel="noopener" class="fab-btn fab-quote" data-tooltip="طلب تسعيرة" data-tooltip-ar="طلب تسعيرة" data-tooltip-en="Request a Quote">
+        <i class="fas fa-file-invoice-dollar"></i>
+    </a>
+    <% } %>
+</div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" type="button" aria-label="العودة للأعلى" data-aria-ar="العودة للأعلى" data-aria-en="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>

@@ -1,0 +1,43 @@
+<%# Service detail page. Built by service.view.js. %>
+<!-- ===== SERVICE ===== -->
+<section class="page-hero bg-custom-dark">
+    <div class="container">
+        <nav class="page-breadcrumb" aria-label="breadcrumb">
+            <a href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <span>/</span>
+            <a href="/#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+            <span>/</span>
+            <span <%- bi(service.titleBi) %>><%= service.titleBi.ar %></span>
+        </nav>
+        <h1 class="page-title" <%- bi(service.titleBi) %>><%= service.titleBi.ar %></h1>
+    </div>
+</section>
+<% if (locals.banners) { %>
+<%- include('../partials/sections/banners', { block: banners }) %>
+<% } %>
+
+
+<section class="bg-custom-section py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <%- include('../partials/gallery', { gallery: service.gallery }) %>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card-icon-badge mb-3"><i class="<%= service.icon %> text-secondary fs-4"></i></div>
+
+                <% service.descriptionBi.forEach(function (paragraph) { %>
+                <p class="text-muted" <%- bi(paragraph) %>><%= paragraph.ar %></p>
+                <% }) %>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <% if (service.quoteLink) { %>
+                    <a href="<%= service.quoteLink %>" class="btn btn-success btn-lg" target="_blank" rel="noopener"><i class="fab fa-whatsapp ms-2"></i><span data-ar="اطلب هذه الخدمة" data-en="Request This Service">اطلب هذه الخدمة</span></a>
+                    <% } %>
+                    <a href="/#services" class="btn btn-outline-dark btn-lg" data-ar="كل الخدمات" data-en="All Services">كل الخدمات</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

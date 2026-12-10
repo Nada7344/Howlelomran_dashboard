@@ -1,0 +1,46 @@
+<%
+    // Items: [0] is the highlight box, [1] is the badge, the rest are check items.
+    const highlight = block.items[0];
+    const badge = block.items[1];
+    const checks = block.items.slice(2);
+%>
+<!-- ===== ARTICLE ===== -->
+<section id="<%= block.id %>" class="bg-custom-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-5 mb-lg-0 reveal-left">
+                <% if (block.image) { %>
+                <div class="article-img-wrapper">
+                    <img src="<%= block.image %>" <%- altAttr(block.imageAltBi) %>>
+                    <% if (badge) { %>
+                    <div class="article-badge">
+                        <strong class="d-block fs-5" <%- bi(badge.title) %>><%= badge.title.ar %></strong>
+                        <small <%- bi(badge.body) %>><%= badge.body.ar %></small>
+                    </div>
+                    <% } %>
+                </div>
+                <% } %>
+            </div>
+            <div class="col-lg-7 pe-lg-5 reveal-right">
+<% if (hasText(block.eyebrow)) { %><span class="section-tag" <%- bi(block.eyebrow) %>><%= block.eyebrow.ar %></span><% } %>
+                <%- include('heading', { title: block.title, className: 'section-title' }) %>
+                <% block.paragraphs.forEach(function (paragraph, index) { %>
+                <p class="text-muted mb-4<%= index === 0 ? ' fs-5' : '' %>" <%- bi(paragraph) %>><%= paragraph.ar %></p>
+                <% }) %>
+                <% if (highlight) { %>
+                <div class="highlight-box mb-4">
+                    <h5 class="fw-bold text-dark mb-2"><i class="fas fa-shield-alt ms-2" style="color:var(--primary)"></i> <span <%- bi(highlight.title) %>><%= highlight.title.ar %></span></h5>
+                    <p class="mb-0 text-muted small" <%- bi(highlight.body) %>><%= highlight.body.ar %></p>
+                </div>
+                <% } %>
+                <% if (checks.length) { %>
+                <div class="row g-3 mt-2">
+                    <% checks.forEach(function (item) { %>
+                    <div class="col-md-6 check-item" <%- bi(item.title) %>><%= item.title.ar %></div>
+                    <% }) %>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,23 @@
+<%# Published home banners, shown above the hero. Hidden when there are none. %>
+<section id="<%= block.id %>" class="py-4">
+    <div class="container">
+        <div class="row g-4">
+            <% block.banners.forEach(function (banner) { %>
+            <div class="col-12">
+                <div class="position-relative overflow-hidden rounded-4">
+                    <img src="<%= banner.image %>" <%- altAttr(banner.altBi) %> class="w-100 d-block" style="max-height: 420px; object-fit: cover;">
+                    <% if (banner.title || banner.subtitle) { %>
+                    <div class="position-absolute bottom-0 start-0 end-0 p-4" style="background: linear-gradient(transparent, rgba(0,0,0,.7));">
+                        <% if (hasText(banner.titleBi)) { %><h3 class="h4 text-white fw-bold mb-1" <%- bi(banner.titleBi) %>><%= banner.titleBi.ar %></h3><% } %>
+                        <% if (hasText(banner.subtitleBi)) { %><p class="text-white-50 mb-0" <%- bi(banner.subtitleBi) %>><%= banner.subtitleBi.ar %></p><% } %>
+                    </div>
+                    <% } %>
+                    <% if (banner.link) { %>
+                    <a href="<%= banner.link %>" class="stretched-link" aria-label="<%= banner.labelBi.ar %>" data-aria-ar="<%= banner.labelBi.ar %>" data-aria-en="<%= banner.labelBi.en %>"<%- banner.external ? ' target="_blank" rel="noopener"' : '' %>></a>
+                    <% } %>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+    </div>
+</section>

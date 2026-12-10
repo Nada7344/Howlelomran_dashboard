@@ -1,0 +1,42 @@
+<%
+    // Items: [0] is the badge (title + body), the rest are check items.
+    const badge = block.items[0];
+    const checks = block.items.slice(1);
+%>
+<!-- ===== ABOUT ===== -->
+<section id="<%= block.id %>" class="bg-custom-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-5 mb-lg-0 reveal-left">
+                <div class="about-img-wrapper">
+                    <% if (block.image) { %>
+                    <div class="about-img-frame">
+                        <img src="<%= block.image %>" <%- altAttr(block.imageAltBi) %>>
+                    </div>
+                    <% } %>
+                    <% if (badge) { %>
+                    <div class="about-badge ">
+                        <div class="about-badge-num" <%- bi(badge.title) %>><%= badge.title.ar %></div>
+                        <div class="about-badge-text" <%- bi(badge.body) %>><%= badge.body.ar %></div>
+                    </div>
+                    <% } %>
+                    <div class="about-corner-deco"></div>
+                </div>
+            </div>
+            <div class="col-lg-7 ps-lg-5 reveal-right">
+<% if (hasText(block.eyebrow)) { %><span class="section-tag" <%- bi(block.eyebrow) %>><%= block.eyebrow.ar %></span><% } %>
+                <%- include('heading', { title: block.title, className: 'section-title' }) %>
+                <% block.paragraphs.forEach(function (paragraph, index) { %>
+                <p class="text-muted mb-4<%= index === 0 ? ' fs-5' : '' %>" <%- bi(paragraph) %>><%= paragraph.ar %></p>
+                <% }) %>
+                <% if (checks.length) { %>
+                <div class="row g-3 mt-2">
+                    <% checks.forEach(function (item) { %>
+                    <div class="col-md-6 check-item" <%- bi(item.title) %>><%= item.title.ar %></div>
+                    <% }) %>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</section>

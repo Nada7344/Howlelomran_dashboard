@@ -1,0 +1,51 @@
+<%# Shared <head>: SEO meta, canonical, Open Graph, Twitter cards, JSON-LD, and the analytics snippets. Built by seo.util.js.
+    The titles and descriptions are in both languages: the Arabic is rendered, the English is kept in data-* attributes
+    and js/lang.js swaps them (title text, and the content of the meta tags). %>
+<% const analytics = site.analytics; %>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <% if (analytics.gtmId) { %>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',<%- JSON.stringify(analytics.gtmId) %>);</script>
+    <% } else if (analytics.gaId) { %>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=<%= encodeURIComponent(analytics.gaId) %>"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',<%- JSON.stringify(analytics.gaId) %>);</script>
+    <% } %>
+    <title <%- bi(head.title) %>><%= head.title.ar %></title>
+    <% if (head.description.ar || head.description.en) { %><meta name="description" <%- metaAttr(head.description) %>><% } %>
+    <% if (head.keywords.ar || head.keywords.en) { %><meta name="keywords" <%- metaAttr(head.keywords) %>><% } %>
+    <% if (head.robots) { %><meta name="robots" content="<%= head.robots %>"><% } %>
+    <% if (head.canonical) { %><link rel="canonical" href="<%= head.canonical %>"><% } %>
+    <% if (analytics.gscVerification) { %><meta name="google-site-verification" content="<%= analytics.gscVerification %>"><% } %>
+
+    <meta property="og:type" content="<%= head.ogType %>">
+    <meta property="og:title" <%- metaAttr(head.ogTitle) %>>
+    <% if (head.ogDescription.ar || head.ogDescription.en) { %><meta property="og:description" <%- metaAttr(head.ogDescription) %>><% } %>
+    <% if (head.ogUrl) { %><meta property="og:url" content="<%= head.ogUrl %>"><% } %>
+    <% if (head.ogImage) { %><meta property="og:image" content="<%= head.ogImage %>"><% } %>
+    <meta property="og:site_name" <%- metaAttr(head.ogSiteName) %>>
+    <meta property="og:locale" content="<%= head.ogLocale %>" data-content-ar="ar_SA" data-content-en="en_US">
+    <meta name="twitter:card" content="<%= head.twitterCard %>">
+    <meta name="twitter:title" <%- metaAttr(head.ogTitle) %>>
+    <% if (head.ogDescription.ar || head.ogDescription.en) { %><meta name="twitter:description" <%- metaAttr(head.ogDescription) %>><% } %>
+    <% if (head.ogImage) { %><meta name="twitter:image" content="<%= head.ogImage %>"><% } %>
+    <% if (head.jsonLd) { %><script type="application/ld+json"><%- head.jsonLd %></script><% } %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Barlow+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <%# Applies the saved language before the page paints, so an English visitor never sees an Arabic flash. Same key as the original site. %>
+    <script>
+    (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('hawal_lang'); } catch (e) {}
+        if (saved !== 'en') return;
+        var html = document.documentElement;
+        html.setAttribute('lang', 'en');
+        html.setAttribute('dir', 'ltr');
+        var bs = document.getElementById('bootstrap-css');
+        if (bs) bs.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css';
+    })();
+    </script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pages.css">

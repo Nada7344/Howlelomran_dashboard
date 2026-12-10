@@ -1,0 +1,19 @@
+<%# A custom section added in the dashboard: heading, paragraphs and an optional image. %>
+<section id="<%= block.id %>" class="bg-custom-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+<% if (hasText(block.eyebrow)) { %><span class="section-tag" <%- bi(block.eyebrow) %>><%= block.eyebrow.ar %></span><% } %>
+                <%- include('heading', { title: block.title, className: 'section-title' }) %>
+                <% block.paragraphs.forEach(function (paragraph) { %>
+                <p class="text-muted mb-3" <%- bi(paragraph) %>><%= paragraph.ar %></p>
+                <% }) %>
+            </div>
+            <% if (block.image) { %>
+            <div class="col-lg-6">
+                <img src="<%= block.image %>" <%- altAttr(block.imageAltBi) %> class="img-fluid rounded-4">
+            </div>
+            <% } %>
+        </div>
+    </div>
+</section>
